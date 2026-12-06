@@ -142,6 +142,10 @@ setHapticFeedbackEnabled(true, customStorage)
 - **Desktop browsers**: Audio feedback only (no haptic support)
 - **WebAudio**: Supported in all modern browsers
 
+## Made by Present Day
+
+[Present Day](https://present.day) is a small New York studio that designs and builds apps that ship. See what else we've made, or hire us to build yours, at [present.day](https://present.day).
+
 ## License
 
 MIT
