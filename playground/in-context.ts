@@ -13,17 +13,19 @@ function find<T extends HTMLElement>(root: ParentNode, selector: string) {
   return el
 }
 
-/** Fires a preset and names it on the card, so it reads even where nothing can be felt. */
-function createFeedback(card: HTMLElement) {
-  const readout = find(card, '[data-readout]')
+/** Fires a preset and names it in each root, so it reads even where nothing can be felt. */
+function createFeedback(...roots: HTMLElement[]) {
+  const readouts = roots.map((root) => find(root, '[data-readout]'))
   return (preset: InteractionFeedbackPreset) => {
     triggerInteractionFeedback({ preset })
-    readout.textContent = preset
-    readout.getAnimations().forEach((animation) => animation.cancel())
-    readout.animate(
-      [{ color: 'var(--text)' }, { color: 'var(--muted)' }],
-      { duration: 900, easing: 'ease-out' },
-    )
+    for (const readout of readouts) {
+      readout.textContent = preset
+      readout.getAnimations().forEach((animation) => animation.cancel())
+      readout.animate(
+        [{ color: 'var(--text)' }, { color: 'var(--muted)' }],
+        { duration: 900, easing: 'ease-out' },
+      )
+    }
   }
 }
 
@@ -74,8 +76,8 @@ function setUpSwipe(card: HTMLElement) {
 }
 
 function setUpSheet(card: HTMLElement) {
-  const fire = createFeedback(card)
   const sheet = find<HTMLDialogElement>(document, '#sheet')
+  const fire = createFeedback(card, sheet)
   const handle = find(sheet, '.sheet-handle')
   const buttons = [...sheet.querySelectorAll<HTMLButtonElement>('[data-snap]')]
   const snaps = [
@@ -165,16 +167,30 @@ function setUpForm(card: HTMLElement) {
   const fire = createFeedback(card)
   const form = find<HTMLFormElement>(card, 'form')
   const message = find(card, '[data-status]')
+  const toppings = [...form.querySelectorAll<HTMLInputElement>('input')]
+
+  const setInvalid = (invalid: boolean) => {
+    form.classList.toggle('is-invalid', invalid)
+    for (const topping of toppings) {
+      if (invalid) {
+        topping.setAttribute('aria-invalid', 'true')
+        topping.setAttribute('aria-describedby', message.id)
+      } else {
+        topping.removeAttribute('aria-invalid')
+        topping.removeAttribute('aria-describedby')
+      }
+    }
+  }
 
   form.addEventListener('change', () => {
     message.textContent = ''
-    form.classList.remove('is-invalid')
+    setInvalid(false)
     fire(SELECTION)
   })
   form.addEventListener('submit', (event) => {
     event.preventDefault()
-    const count = form.querySelectorAll('input:checked').length
-    form.classList.toggle('is-invalid', count === 0)
+    const count = toppings.filter((topping) => topping.checked).length
+    setInvalid(count === 0)
     message.textContent =
       count === 0 ? 'Pick at least one topping.' : `Ordered with ${count}.`
     fire(count === 0 ? ERROR : SUCCESS)

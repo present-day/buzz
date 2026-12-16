@@ -339,6 +339,10 @@
         border-radius: 1rem 1rem 0 0;
         transition: height 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
       }
+      .sheet[open] {
+        display: flex;
+        flex-direction: column;
+      }
       .sheet.is-dragging {
         transition: none;
       }
@@ -346,6 +350,7 @@
         background: rgb(0 0 0 / 0.5);
       }
       .sheet-handle {
+        flex: none;
         display: grid;
         place-items: center;
         height: 2.75rem;
@@ -364,9 +369,13 @@
         display: flex;
         flex-wrap: wrap;
         gap: 0.5rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+      .sheet-body .demo-head {
+        width: 100%;
       }
       .sheet-body p {
-        width: 100%;
         margin: 0 0 0.25rem;
         color: var(--muted);
         font-size: 0.9rem;
@@ -490,7 +499,7 @@
             </fieldset>
             <div class="form-row">
               <button type="submit">Order</button>
-              <p role="status" data-status></p>
+              <p id="toppings-message" role="status" data-status></p>
             </div>
           </form>
         </section>
@@ -499,7 +508,10 @@
       <dialog class="sheet" id="sheet" aria-label="Snap sheet">
         <div class="sheet-handle"></div>
         <div class="sheet-body">
-          <p>Drag the handle, or pick a height.</p>
+          <div class="demo-head">
+            <p>Drag the handle, or pick a height.</p>
+            <span role="status" data-readout></span>
+          </div>
           <button type="button" data-snap>Peek</button>
           <button type="button" data-snap>Half</button>
           <button type="button" data-snap>Full</button>
