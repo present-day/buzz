@@ -168,14 +168,227 @@
       #btn-cancel:hover {
         border-color: #c45;
       }
+      h2 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 2rem 0 0.25rem;
+      }
+      h2 + .lede {
+        margin-bottom: 1rem;
+      }
+      .demos {
+        display: grid;
+        gap: 0.75rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+      }
+      .demo {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        min-width: 0;
+        margin: 0;
+      }
+      .demo-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+      .demo h3 {
+        font-size: 0.95rem;
+        font-weight: 500;
+        margin: 0;
+      }
+      .demo p {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin: 0;
+      }
+      .demo-body {
+        margin-top: auto;
+      }
+      [data-readout] {
+        color: var(--muted);
+        font: 0.75rem ui-monospace, Menlo, monospace;
+      }
+      .demo button,
+      .sheet button {
+        background: #252a38;
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 0.35rem;
+        min-height: 2.75rem;
+        padding: 0.4rem 0.85rem;
+        font: inherit;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+      .demo button:focus-visible,
+      .sheet button:focus-visible,
+      .swipe-row:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .swipe-row {
+        display: grid;
+        grid-template-columns: 5.5rem 100% 5.5rem;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        border: 1px solid var(--border);
+        border-radius: 0.35rem;
+      }
+      .swipe-row::-webkit-scrollbar {
+        display: none;
+      }
+      .swipe-row > * {
+        scroll-snap-align: center;
+      }
+      .swipe-message {
+        background: #1c212c;
+        padding: 0.85rem 1rem;
+        font-size: 0.9rem;
+      }
+      .demo .swipe-archive,
+      .demo .swipe-delete {
+        border: 0;
+        border-radius: 0;
+      }
+      .demo .swipe-archive {
+        background: #1d3a2c;
+        color: #9fe0b8;
+      }
+      .demo .swipe-delete {
+        background: #432424;
+        color: #f0b0a8;
+      }
+      .id-row {
+        display: flex;
+        gap: 0.5rem;
+        align-items: stretch;
+      }
+      .demo .id-value {
+        flex: 1;
+        min-width: 0;
+        background: #1c212c;
+        font: 0.8rem ui-monospace, Menlo, monospace;
+        overflow-wrap: anywhere;
+        text-align: left;
+      }
+      .demo fieldset {
+        border: 0;
+        margin: 0 0 0.75rem;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .demo fieldset label {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0 0.85rem;
+        border: 1px solid var(--border);
+        border-radius: 2rem;
+        font-size: 0.85rem;
+        cursor: pointer;
+        user-select: none;
+      }
+      .demo fieldset label:has(:checked) {
+        border-color: var(--accent);
+        background: #1d2a40;
+      }
+      .demo fieldset label:has(:focus-visible) {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .demo fieldset input,
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .form-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .is-invalid .form-row p {
+        color: #f0b0a8;
+      }
+      .sheet {
+        --sheet-height: 30dvh;
+        position: fixed;
+        inset: auto 0 0;
+        width: min(40rem, 100%);
+        max-width: none;
+        max-height: none;
+        height: var(--sheet-height);
+        margin: 0 auto;
+        padding: 0;
+        overflow: hidden;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-bottom: 0;
+        border-radius: 1rem 1rem 0 0;
+        transition: height 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .sheet.is-dragging {
+        transition: none;
+      }
+      .sheet::backdrop {
+        background: rgb(0 0 0 / 0.5);
+      }
+      .sheet-handle {
+        display: grid;
+        place-items: center;
+        height: 2.75rem;
+        cursor: grab;
+        touch-action: none;
+      }
+      .sheet-handle::before {
+        content: "";
+        width: 2.5rem;
+        height: 0.25rem;
+        border-radius: 1rem;
+        background: var(--muted);
+      }
+      .sheet-body {
+        padding: 0 1rem 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .sheet-body p {
+        width: 100%;
+        margin: 0 0 0.25rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .sheet button[aria-pressed="true"] {
+        border-color: var(--accent);
+      }
+      .sheet .sheet-close {
+        margin-left: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .sheet {
+          transition: none;
+        }
+      }
     </style>
   </head>
   <body>
     <div class="wrap">
       <h1>Buzz playground</h1>
       <p class="lede">
-        Try haptic and audio feedback presets. “Both” uses the toggles below; “Haptic” and
-        “Sound” force that channel for a quick A/B.
+        Haptic and audio feedback for web apps, to try with your thumb.
       </p>
 
       <div
@@ -213,6 +426,91 @@
         </div>
       </div>
 
+      <h2>In a real interface</h2>
+      <p class="lede">
+        Four places feedback earns its keep. Each card names the preset it just fired.
+      </p>
+      <div class="demos">
+        <section class="panel demo" id="demo-swipe">
+          <div class="demo-head">
+            <h3>Swipe a message</h3>
+            <span data-readout></span>
+          </div>
+          <p>A bump when an action locks into view, a tick when you let it go.</p>
+          <div class="demo-body">
+            <div class="swipe-row" role="group" aria-label="Message, swipe for actions" tabindex="0">
+              <button type="button" class="swipe-archive">Archive</button>
+              <div class="swipe-message">Alex: rack ’em up at 8?</div>
+              <button type="button" class="swipe-delete">Delete</button>
+            </div>
+            <span class="visually-hidden" role="status" data-status></span>
+          </div>
+        </section>
+
+        <section class="panel demo" id="demo-sheet">
+          <div class="demo-head">
+            <h3>Drag a sheet</h3>
+            <span data-readout></span>
+          </div>
+          <p>The higher it goes, the heavier it lands: light, medium, heavy.</p>
+          <div class="demo-body">
+            <button type="button" id="sheet-open">Open the sheet</button>
+          </div>
+        </section>
+
+        <section class="panel demo" id="demo-copy">
+          <div class="demo-head">
+            <h3>Expand and copy</h3>
+            <span data-readout></span>
+          </div>
+          <p>A tick to expand the ID, and a success pulse when it’s on your clipboard.</p>
+          <div class="demo-body id-row">
+            <button
+              type="button"
+              class="id-value"
+              aria-expanded="false"
+              data-full="123e4567-e89b-12d3-a456-426614174000"
+            >…426614174000</button>
+            <button type="button" class="id-copy">Copy</button>
+          </div>
+        </section>
+
+        <section class="panel demo" id="demo-form">
+          <div class="demo-head">
+            <h3>Catch a mistake</h3>
+            <span data-readout></span>
+          </div>
+          <p>Order with nothing picked to feel an error, then fix it.</p>
+          <form class="demo-body" novalidate>
+            <fieldset>
+              <legend class="visually-hidden">Toppings</legend>
+              <label><input type="checkbox" name="topping" value="basil" />Basil</label>
+              <label><input type="checkbox" name="topping" value="olives" />Olives</label>
+              <label><input type="checkbox" name="topping" value="chili" />Chili</label>
+            </fieldset>
+            <div class="form-row">
+              <button type="submit">Order</button>
+              <p role="status" data-status></p>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <dialog class="sheet" id="sheet" aria-label="Snap sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-body">
+          <p>Drag the handle, or pick a height.</p>
+          <button type="button" data-snap>Peek</button>
+          <button type="button" data-snap>Half</button>
+          <button type="button" data-snap>Full</button>
+          <button type="button" class="sheet-close">Close</button>
+        </div>
+      </dialog>
+
+      <h2>Every preset</h2>
+      <p class="lede">
+        “Both” uses the toggles above. “Haptic” and “Sound” force that channel for a quick A/B.
+      </p>
       <div class="panel">
         <div id="preset-list"></div>
         <button type="button" id="btn-cancel">Cancel vibration (pattern)</button>

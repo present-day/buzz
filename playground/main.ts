@@ -8,6 +8,7 @@ import {
   triggerInteractionFeedback,
 } from '../src/index'
 import type { HapticFeedbackPreset, SoundFeedbackPreset } from '../src/presets'
+import { setUpInContext } from './in-context'
 
 const PRESET_LIST: readonly HapticFeedbackPreset[] = [
   HAPTIC_PRESET.LIGHT,
@@ -96,6 +97,8 @@ function main() {
     setInteractionFeedbackPreferences({ soundEnabled: soundToggle.checked })
     syncToggles()
   })
+
+  setUpInContext()
 
   for (const preset of PRESET_LIST) {
     const row = document.createElement('div')
