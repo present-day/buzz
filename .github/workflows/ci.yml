@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  # Pushes to main fall back to the unique run id, so they never cancel each other.
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          # Match `packageManager` so the lockfile format agrees with local installs.
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - run: bun run type-check
+      - run: bun run test:run
+      - run: bun run build
+      - run: bun run test:size
+
+  browsers:
+    runs-on: ubuntu-latest
+    container:
+      # The same version as @playwright/test in package.json.
+      image: mcr.microsoft.com/playwright:v1.65.0-noble
+      options: --ipc=host
+    env:
+      # Firefox refuses to start when HOME belongs to another user.
+      HOME: /root
+    steps:
+      - uses: actions/checkout@v7
+      # setup-bun needs unzip, which this image doesn't have.
+      - run: npm install --global "$(node -p 'require("./package.json").packageManager')"
+      - run: bun install --frozen-lockfile
+      - run: bun run test:e2e
