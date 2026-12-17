@@ -2,6 +2,7 @@
   "name": "@present-day/buzz",
   "version": "0.1.2",
   "description": "Cross-platform haptic and audio feedback library for web applications",
+  "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
@@ -14,7 +15,10 @@
     "dev": "tsc --watch",
     "test": "vitest",
     "test:run": "vitest run",
-    "prepublishOnly": "bun run build"
+    "prepublishOnly": "bun run build",
+    "test:size": "node scripts/size.mjs",
+    "test:e2e": "playwright test --config e2e",
+    "type-check": "tsc --noEmit && tsc --noEmit -p e2e"
   },
   "keywords": [
     "haptics",
@@ -35,6 +39,9 @@
     "access": "public"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.0",
+    "@types/node": "26.6.11",
     "esbuild": "^0.28.0",
     "typescript": "^7.0.2",
     "vitest": "^5.0.1"
@@ -42,5 +49,6 @@
   "peerDependencies": {},
   "engines": {
     "node": ">=18"
-  }
+  },
+  "packageManager": "bun@1.3.13"
 }
