@@ -42,4 +42,5 @@ jobs:
       # setup-bun needs unzip, which this image doesn't have.
       - run: npm install --global "$(node -p 'require("./package.json").packageManager')"
       - run: bun install --frozen-lockfile
+      - run: bun run build
       - run: bun run test:e2e

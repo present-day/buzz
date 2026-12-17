@@ -2,6 +2,9 @@ import { defineConfig, devices } from '@playwright/test'
 
 const port = Number(process.env.E2E_PORT ?? 4173)
 
+// On in real Chrome and off in Playwright's, where a smooth scroll just jumps.
+const launchOptions = { args: ['--enable-smooth-scrolling'] }
+
 export default defineConfig({
   testDir: '.',
   testMatch: '*.e2e.ts',
@@ -16,11 +19,11 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'chromium', use: devices['Desktop Chrome'] },
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], launchOptions } },
     { name: 'firefox', use: devices['Desktop Firefox'] },
     { name: 'webkit', use: devices['Desktop Safari'] },
     // Only Chromium can be sent real touch input, so touch gestures run here.
-    { name: 'touch', use: devices['Pixel 7'] },
+    { name: 'touch', use: { ...devices['Pixel 7'], launchOptions } },
   ],
   webServer: {
     // Bundles the playground from source, so it can't be tested stale.

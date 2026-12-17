@@ -236,7 +236,7 @@ test.describe('semantics', () => {
 test.describe('server rendering', () => {
   const run = (code: string) =>
     execFileSync('node', ['--input-type=module', '-e', code], {
-      cwd: path.join(import.meta.dirname, '..'),
+      cwd: path.join(__dirname, '..'),
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
     })
