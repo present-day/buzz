@@ -4,14 +4,14 @@ import {
   setHapticFeedbackEnabled,
   setSoundFeedbackEnabled,
   type StorageAdapter,
-} from './preferences'
+} from './preferences.js'
 import {
   HAPTIC_PRESET,
   type HapticFeedbackPreset,
   INTERACTION_FEEDBACK_PRESET,
   SOUND_PRESET,
   type SoundFeedbackPreset,
-} from './presets'
+} from './presets.js'
 
 type HapticPresetConfig = {
   vibrate: number[]
@@ -102,6 +102,7 @@ function ensureIOSCheckboxSwitch() {
   const id = 'buzz-ios-haptic-switch'
   const label = document.createElement('label')
   label.setAttribute('for', id)
+  label.setAttribute('aria-hidden', 'true')
 
   Object.assign(label.style, {
     position: 'fixed',

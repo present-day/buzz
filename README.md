@@ -29,6 +29,19 @@ npm install @present-day/buzz
 ```typescript
 import { triggerInteractionFeedback, INTERACTION_FEEDBACK_PRESET } from '@present-day/buzz'
 
+const button = document.createElement('button')
+button.textContent = 'Save'
+document.body.append(button)
+
+// Browsers only allow sound and vibration once the user has tapped the page
+button.addEventListener('click', () => {
+  triggerInteractionFeedback({ preset: INTERACTION_FEEDBACK_PRESET.SUCCESS })
+})
+```
+
+Every option has a default:
+
+```typescript
 // Trigger light feedback (default)
 triggerInteractionFeedback()
 

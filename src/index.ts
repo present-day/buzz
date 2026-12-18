@@ -6,7 +6,7 @@ export {
   getInteractionFeedbackPreferences,
   setInteractionFeedbackPreferences,
   type TriggerInteractionFeedbackOptions,
-} from './feedback'
+} from './feedback.js'
 
 // Presets and types
 export {
@@ -16,7 +16,7 @@ export {
   type HapticFeedbackPreset,
   type SoundFeedbackPreset,
   type InteractionFeedbackPreset,
-} from './presets'
+} from './presets.js'
 
 // Preferences management
 export {
@@ -27,4 +27,4 @@ export {
   isLikelyMobileDevice,
   LocalStorageAdapter,
   type StorageAdapter,
-} from './preferences'
+} from './preferences.js'
