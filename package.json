@@ -18,7 +18,8 @@
     "prepublishOnly": "bun run build",
     "test:size": "bun run build && node scripts/size.mjs",
     "test:e2e": "bun run build && playwright test --config e2e",
-    "type-check": "tsc --noEmit && tsc --noEmit -p e2e"
+    "type-check": "tsc --noEmit && tsc --noEmit -p e2e",
+    "verify": "bun run type-check && bun run test:run"
   },
   "keywords": [
     "haptics",
