@@ -155,6 +155,10 @@ setHapticFeedbackEnabled(true, customStorage)
 - **Desktop browsers**: Audio feedback only (no haptic support)
 - **WebAudio**: Supported in all modern browsers
 
+## Publishing (maintainers)
+
+Commits on `main` that start with `fix:` or `feat:` keep a release pull request open, with the next version and `CHANGELOG.md`. Merging it tags the release and publishes it from the same `publish-npm.yml` run, through npm trusted publishing (OIDC, no token). The release pull request is opened by GitHub Actions, so CI does not run on it; `main` has already passed. A `vX.Y.Z` tag pushed by hand still publishes.
+
 ## Made by Present Day
 
 [Present Day](https://present.day) is a small New York studio that designs and builds apps that ship. See what else we've made, or hire us to build yours, at [present.day](https://present.day).
