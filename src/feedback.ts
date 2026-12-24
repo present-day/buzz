@@ -1,6 +1,7 @@
 import {
   getHapticFeedbackEnabled,
   getSoundFeedbackEnabled,
+  isLikelyMobileDevice,
   setHapticFeedbackEnabled,
   setSoundFeedbackEnabled,
   type StorageAdapter,
@@ -272,7 +273,8 @@ function triggerSound(soundPreset: SoundFeedbackPreset) {
 }
 
 export function isHapticFeedbackAvailable() {
-  return hasVibrationApi() || isIOSDevice()
+  // Desktop Chromium has the API but nothing to vibrate.
+  return (hasVibrationApi() && isLikelyMobileDevice()) || isIOSDevice()
 }
 
 export function getInteractionFeedbackPreferences(storageAdapter?: StorageAdapter) {
