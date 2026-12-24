@@ -267,7 +267,7 @@ test.describe('beside the app', () => {
 test.describe('server rendering', () => {
   const run = (code: string) =>
     execFileSync('node', ['--input-type=module', '-e', code], {
-      cwd: path.join(__dirname, '..'),
+      cwd: path.join(import.meta.dirname, '..'),
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
     })

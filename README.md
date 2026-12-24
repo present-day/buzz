@@ -81,7 +81,7 @@ Cancels any ongoing haptic feedback (if supported by the platform).
 
 #### `isHapticFeedbackAvailable()`
 
-Returns whether haptic feedback is available on the current device.
+Returns whether the current device is likely to have haptics: a phone or tablet with the Vibration API, or any iOS device. It can't tell which iOS versions still allow them, so it returns `true` on iPhones where nothing is felt.
 
 ### Presets
 

@@ -37,6 +37,16 @@ describe('with the Vibration API', () => {
   })
   afterEach(() => vi.unstubAllGlobals())
 
+  it('reports haptics on a phone but not on a desktop', () => {
+    expect(isHapticFeedbackAvailable()).toBe(true)
+    vi.stubGlobal('navigator', {
+      userAgent: 'Mozilla/5.0 (Windows NT 10.0) Chrome/150.0',
+      maxTouchPoints: 0,
+      vibrate,
+    })
+    expect(isHapticFeedbackAvailable()).toBe(false)
+  })
+
   it('plays the light pattern by default', () => {
     triggerInteractionFeedback({ storageAdapter: memory() })
     expect(vibrate.mock.calls).toEqual([[[20]]])
