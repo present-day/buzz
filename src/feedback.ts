@@ -259,12 +259,12 @@ function triggerSound(soundPreset: SoundFeedbackPreset) {
   }
 
   // Suspended until the user taps, or interrupted by a phone call on iOS.
-  const triggeredAt = Date.now()
+  const triggeredAt = performance.now()
   void audioContext
     .resume()
     .then(() => {
       // Sounds from before that tap would all play on it at once.
-      if (Date.now() - triggeredAt < LATE_SOUND_MS) playClickSound(config)
+      if (performance.now() - triggeredAt < LATE_SOUND_MS) playClickSound(config)
     })
     .catch(() => {
       // Ignore resume failures until next user gesture.
