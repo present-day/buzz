@@ -159,6 +159,15 @@ setHapticFeedbackEnabled(true, customStorage)
 
 Commits on `main` that start with `fix:` or `feat:` keep a release pull request open, with the next version and `CHANGELOG.md`. Merging it tags the release and publishes it from the same `publish-npm.yml` run, through npm trusted publishing (OIDC, no token). The release pull request is opened by GitHub Actions, so CI does not run on it; `main` has already passed. A `vX.Y.Z` tag pushed by hand still publishes.
 
+### Before a release
+
+No automated test can feel a phone buzz or hear it. Before merging a release that touches `src/feedback.ts`, open the [playground](https://present-day.github.io/buzz/) on a real iPhone and check:
+
+- Each haptic preset is felt, with the ring switch on and on silent.
+- Each sound preset is heard on the first tap after the page loads.
+- Sound still plays after the page was in the background, and after a phone call or Siri has taken the audio away.
+- Turning haptics or sound off in the playground stops them, and the choice survives a reload.
+
 ## Made by Present Day
 
 [Present Day](https://present.day) is a small New York studio that designs and builds apps that ship. See what else we've made, or hire us to build yours, at [present.day](https://present.day).
