@@ -59,6 +59,9 @@ const SOUND_CONFIG: Record<SoundFeedbackPreset, SoundPresetConfig> = {
   [SOUND_PRESET.WARNING]: { gain: 0.34, intensity: 0.6 },
 }
 
+/** How long after its trigger a sound may still play. */
+const LATE_SOUND_MS = 500
+
 const IOS_PATTERN = /iPhone|iPad|iPod/i
 
 let iosHapticLabel: HTMLLabelElement | null = null
@@ -127,6 +130,12 @@ function ensureIOSCheckboxSwitch() {
     width: '100%',
     height: '100%',
   } satisfies Partial<CSSStyleDeclaration>)
+
+  // Heard by the page, the switch's own click reads as a tap outside an open
+  // menu and closes it.
+  for (const type of ['click', 'input', 'change']) {
+    label.addEventListener(type, (event) => event.stopPropagation())
+  }
 
   label.appendChild(input)
   document.body.appendChild(label)
@@ -244,18 +253,22 @@ function triggerSound(soundPreset: SoundFeedbackPreset) {
     audioContext = new AudioContextConstructor()
   }
 
-  const play = () => playClickSound(config)
-  if (audioContext.state === 'suspended') {
-    void audioContext
-      .resume()
-      .then(play)
-      .catch(() => {
-        // Ignore resume failures until next user gesture.
-      })
+  if (audioContext.state === 'running') {
+    playClickSound(config)
     return
   }
 
-  play()
+  // Suspended until the user taps, or interrupted by a phone call on iOS.
+  const triggeredAt = Date.now()
+  void audioContext
+    .resume()
+    .then(() => {
+      // Sounds from before that tap would all play on it at once.
+      if (Date.now() - triggeredAt < LATE_SOUND_MS) playClickSound(config)
+    })
+    .catch(() => {
+      // Ignore resume failures until next user gesture.
+    })
 }
 
 export function isHapticFeedbackAvailable() {

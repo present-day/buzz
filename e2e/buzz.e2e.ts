@@ -233,6 +233,37 @@ test.describe('semantics', () => {
   })
 })
 
+test.describe('beside the app', () => {
+  test('the hidden iOS switch sends no events to the page', async ({
+    browser,
+    baseURL,
+  }, { project }) => {
+    test.skip(project.name === 'touch' || project.name === 'firefox')
+    const context = await browser.newContext({
+      userAgent: devices['iPhone 15'].userAgent,
+      baseURL,
+    })
+    const page = await context.newPage()
+    await page.goto('/')
+    await page.evaluate(() => {
+      const heard: string[] = []
+      Object.assign(window, { heard })
+      for (const type of ['click', 'input', 'change'])
+        document.addEventListener(type, ({ target }) => {
+          if (!(target as Element).closest('.preset-row')) heard.push(type)
+        })
+    })
+    await preset(page, 'Light').click()
+    await expect(page.locator('input[switch]')).toBeAttached()
+    expect(
+      await page.evaluate(
+        () => (window as unknown as { heard: string[] }).heard,
+      ),
+    ).toEqual([])
+    await context.close()
+  })
+})
+
 test.describe('server rendering', () => {
   const run = (code: string) =>
     execFileSync('node', ['--input-type=module', '-e', code], {
